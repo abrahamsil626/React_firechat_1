@@ -1,31 +1,17 @@
-import { useAuth, useUser } from "reactfire";
+import { Button } from "@/components/ui/button";
+import { useAuthActions } from "@/hooks/use-auth-actions";
+import { useUser } from "reactfire";
 
 const Dashboard = () => {
-
-  const auth = useAuth();
   const { data: user } = useUser();
-
-  const handleSignOut = async () => {
-    try {
-      await auth.signOut();
-    } catch (error) {
-      console.log("Error signing out:", error);
-    }
-  };
+  const { logout } = useAuthActions();
 
   return (
-    <div>
+    <div className="container mx-auto p-4">
       <h1>Dashboard Page</h1>
-      <button onClick={handleSignOut}>Sign out</button>
-
-      {user ? (
-        <div>
-          <h2>Welcome, {user.displayName || "User"}!</h2>
-          <p>Email: {user.email}</p>
-        </div>
-      ) : (
-        <p>No user is signed in.</p>
-      )}
+      <p>Welcome, {user?.displayName || "Guest"}!</p>
+      <p>Email: {user?.email || "Not provided"}</p>
+      <Button onClick={logout}>Sign Out</Button>
     </div>
   );
 }

@@ -1,5 +1,7 @@
+import Navbar from "@/components/navbar";
+import { Suspense } from "react";
 import { Navigate, Outlet } from "react-router"
-import { useSigninCheck } from "reactfire";
+import { useSigninCheck, useUser } from "reactfire";
 
 const AdminLayout = () => {
 
@@ -18,10 +20,27 @@ const AdminLayout = () => {
   }
 
   return (
-    <div>
-      <Outlet />
-    </div>
-  )
+    <Suspense fallback={<div>Loading User...</div>}>
+      <AuthenticatedLayout />
+    </Suspense>
+  );
 }
 
 export default AdminLayout
+
+
+
+const AuthenticatedLayout = () => {
+  useUser({
+    suspense: true, // Habilita el modo suspense para obtener el usuario
+  });
+
+  return (
+    <div>
+      <Navbar />
+      <div className="container mx-auto p-4">
+        <Outlet />
+      </div>
+    </div>
+  );
+};
