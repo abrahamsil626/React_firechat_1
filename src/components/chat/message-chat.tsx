@@ -17,12 +17,12 @@ const MessageChat = ({ message }: Props) => {
     return (
         <div
         className={cn(
-            "max-w-37.5 p-2",
-            isFriend ? "bg-pink-100" : "bg-green-100 ml-auto"
+            "max-w-[85%] rounded-2xl px-4 py-2.5 shadow-sm sm:max-w-[75%]",
+            isFriend ? "self-start rounded-bl-md bg-card ring-1 ring-foreground/10" : "ml-auto self-end rounded-br-md bg-primary text-primary-foreground"
         )}
         >
         <p>{message.text}</p>
-        <p className="truncate text-xs">
+        <p className={cn("mt-1 truncate text-xs", isFriend ? "text-muted-foreground" : "text-primary-foreground/70")}>
             {isFriend ? (
             <Suspense fallback="cargando email...">
                 <EmailFriend friendUID={message.senderId} />

@@ -3,7 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 import { useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import { Field, FieldError, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { messageZodSchema, type MessageZodSchemaType } from "@/lib/zod";
 import { toast } from "../ui/toast";
@@ -38,17 +38,17 @@ const FormChat = ({ sendMessage }: Props) => {
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
-      <FieldGroup className="gap-2">
+      <FieldGroup className="gap-2 sm:flex-row sm:items-end">
         <Controller
           name="text"
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="message-text">Mensaje</FieldLabel>
               <Input
                 {...field}
                 id="message-text"
-                placeholder="Escribe un mensaje"
+                placeholder="Escribe un mensaje…"
+                autoComplete="off"
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && (
@@ -58,8 +58,8 @@ const FormChat = ({ sendMessage }: Props) => {
           )}
         />
 
-        <Button type="submit" disabled={isPending}>
-          {isPending ? "Enviando..." : "Enviar"}
+        <Button type="submit" disabled={isPending || !form.watch("text").trim()}>
+          {isPending ? "Enviando…" : "Enviar"}
         </Button>
       </FieldGroup>
     </form>

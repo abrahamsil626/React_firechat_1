@@ -41,19 +41,19 @@ const FormSearchFriend = ({ handleClickRoomId }: Props) => {
   }
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-2">
-      <FieldGroup className="gap-2">
+    <form onSubmit={form.handleSubmit(onSubmit)}>
+      <FieldGroup className="gap-2 sm:flex-row sm:items-end">
         <Controller
           name="email"
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="friend-email">Correo del amigo</FieldLabel>
+              <FieldLabel htmlFor="friend-email">Nuevo chat</FieldLabel>
               <Input
                 {...field}
                 id="friend-email"
                 type="email"
-                placeholder="friend@mail.com"
+                placeholder="Correo de tu amigo"
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -61,8 +61,8 @@ const FormSearchFriend = ({ handleClickRoomId }: Props) => {
           )}
         />
 
-        <Button type="submit" variant="outline" className="w-full" disabled={isPending}>
-          {isPending ? "Buscando..." : "Buscar"}
+        <Button type="submit" className="sm:mb-0.5" disabled={isPending}>
+          {isPending ? "Buscando…" : "Buscar"}
         </Button>
       </FieldGroup>
     </form>
