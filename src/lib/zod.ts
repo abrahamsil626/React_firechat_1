@@ -9,8 +9,6 @@ export type LoginZodSchemaType = z.infer<typeof loginZodSchema>;
 
 
 
-
-
 export const registerZodSchema = z
   .object({
     email: z.string().trim().pipe(z.email()),
@@ -35,7 +33,6 @@ export const profileFormSchema = z.object({
   displayName: z.string().min(1, "Display name is required").optional(),
   photoURL: z.union([z.url("Invalid URL format"), z.literal("")]).optional(),
 });
-
 export type ProfileFormSchemaType = z.infer<typeof profileFormSchema>;
 
 
@@ -45,5 +42,20 @@ export const taskFormSchema = z.object({
   title: z.string().min(1, "Title is required").max(100, "Title must be at most 100 characters long"),
   description: z.string().max(500, "Description must be at most 500 characters long").optional(),
 });
-
 export type TaskFormSchemaType = z.infer<typeof taskFormSchema>;
+
+
+
+
+export const messageZodSchema = z.object({
+  text: z.string().trim().min(1, "Ingrese algo por favor"),
+});
+export type MessageZodSchemaType = z.infer<typeof messageZodSchema>;
+
+
+
+
+export const findFriendSchema = z.object({
+  email: z.string().trim().pipe(z.email("Invalid email format")),
+});
+export type FindFriendSchemaType = z.infer<typeof findFriendSchema>;

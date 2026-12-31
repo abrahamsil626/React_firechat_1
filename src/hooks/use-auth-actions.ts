@@ -11,15 +11,20 @@ import type { AuthError } from "firebase/auth";
 import { useState } from "react";
 
 import { useAuth } from "reactfire";
+import { useUserActions } from "./use-user-actions";
 
 interface AuthActionResult {
   success: boolean;
   error: AuthError | null;
 }
 
+
+
 export const useAuthActions = () => {
   const [loading, setLoading] = useState(false);
   const auth = useAuth();
+
+  const { createOrUpdateUser } = useUserActions();
 
   const login = async (data: {
     email: string;
@@ -63,9 +68,11 @@ export const useAuthActions = () => {
         });
       }
 
+      // Crear o actualizar el usuario en Firestore
+      await createOrUpdateUser(userCredential.user);
+
       // Forzar la recarga del usuario para sincronizar con ReactFire
       // Se utiliza en videos siguientes
-      //await currentUser.user.reload();
       await userCredential.user.reload();
 
       return {
@@ -87,7 +94,11 @@ export const useAuthActions = () => {
     setLoading(true);
     try {
       const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
+      const data = await signInWithPopup(auth, provider);
+
+      // Crear o actualizar el usuario en Firestore
+      await createOrUpdateUser(data.user);
+
       return {
         success: true,
         error: null,
