@@ -9,7 +9,7 @@ const AdminLayout = () => {
 
   // Mostrar loading mientras verificamos el estado de autenticación
   if (status === "loading" || !hasEmitted) {
-    return <div>Loading...</div>;
+    return <div className="grid min-h-screen place-items-center bg-background px-4 text-sm text-muted-foreground">Comprobando tu sesión…</div>;
   }
 
   // Redirigir a login si no está autenticado
@@ -20,7 +20,7 @@ const AdminLayout = () => {
   }
 
   return (
-    <Suspense fallback={<div>Loading User...</div>}>
+    <Suspense fallback={<div className="grid min-h-screen place-items-center bg-background px-4 text-sm text-muted-foreground">Cargando tu espacio…</div>}>
       <AuthenticatedLayout />
     </Suspense>
   );
@@ -38,9 +38,9 @@ const AuthenticatedLayout = () => {
   return (
     <div>
       <Navbar />
-      <div className="container mx-auto p-4">
+      <main className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 sm:py-8 lg:px-8">
         <Outlet />
-      </div>
+      </main>
     </div>
   );
 };

@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/components/ui/toast";
+import { MessageCircle } from "lucide-react";
 
 
 const Login = () => {
@@ -40,11 +41,12 @@ const Login = () => {
   }
 
   return (
-    <Card className="bg-white">
+      <Card className="shadow-lg shadow-primary/5">
       <CardHeader>
-        <CardTitle>Login</CardTitle>
+        <span className="mb-3 flex size-11 items-center justify-center rounded-xl bg-secondary text-secondary-foreground"><MessageCircle aria-hidden="true" className="size-5" /></span>
+        <CardTitle className="text-2xl">Iniciar sesión</CardTitle>
         <CardDescription>
-          Sign in to your account or continue with Google
+        Entra a tu cuenta para continuar con tus conversaciones y tareas.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -55,13 +57,13 @@ const Login = () => {
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="login-email">Email</FieldLabel>
+                  <FieldLabel htmlFor="login-email">Correo electrónico</FieldLabel>
                   <Input
                     {...field}
                     id="login-email"
                     type="email"
                     autoComplete="email"
-                    placeholder="you@example.com"
+                    placeholder="tu@correo.com"
                     aria-invalid={fieldState.invalid}
                   />
                   {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -74,13 +76,13 @@ const Login = () => {
               control={form.control}
               render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="login-password">Password</FieldLabel>
+                  <FieldLabel htmlFor="login-password">Contraseña</FieldLabel>
                   <Input
                     {...field}
                     id="login-password"
                     type="password"
                     autoComplete="current-password"
-                    placeholder="Password"
+                    placeholder="Tu contraseña"
                     aria-invalid={fieldState.invalid}
                   />
                   {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -89,7 +91,7 @@ const Login = () => {
             />
 
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Signing in..." : "Sign in"}
+              {loading ? "Entrando…" : "Iniciar sesión"}
             </Button>
           </FieldGroup>
         </form>

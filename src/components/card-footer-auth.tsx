@@ -3,8 +3,7 @@ import { Button } from "./ui/button"
 import { CardFooter } from "./ui/card"
 import { toast } from "@/components/ui/toast"
 import { Link } from "react-router";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Mail01Icon } from "@hugeicons/core-free-icons";
+import { Mail } from "lucide-react";
 
 interface Props {
     type: "login" | "register";
@@ -38,18 +37,18 @@ const CardFooterAuth = ({type, loading}: Props) => {
           onClick={handleLoginWithGoogle}
           disabled={loading}
         >
-          <HugeiconsIcon icon={Mail01Icon} />
-          {isLogin ? "Login with Google" : "Register with Google"}
+          <Mail aria-hidden="true" />
+          {isLogin ? "Continuar con Google" : "Registrarme con Google"}
         </Button>
 
         <p className="text-center text-sm text-muted-foreground">
-          {isLogin ? "Don't have an account? " : "Already have an account? "}
+          {isLogin ? "¿No tienes cuenta? " : "¿Ya tienes cuenta? "}
           <Link to={isLogin ? "/auth/register" : "/auth/login"}>
             <Button
               variant="link"
               className="p-0 h-auto font-normal"
             >
-              {isLogin ? "Register" : "Sign in"}
+              {isLogin ? "Crear cuenta" : "Iniciar sesión"}
             </Button>
           </Link>
         </p>

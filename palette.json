@@ -1,0 +1,27 @@
+{
+  "name": "Calma",
+  "description": "Una paleta serena y clara para una aplicación de chat y productividad.",
+  "colors": {
+    "background": "#f7f8fc",
+    "foreground": "#20243a",
+    "card": "#ffffff",
+    "cardForeground": "#20243a",
+    "primary": "#6757d9",
+    "primaryForeground": "#ffffff",
+    "secondary": "#eeecff",
+    "secondaryForeground": "#44399f",
+    "muted": "#f0f1f7",
+    "mutedForeground": "#73778d",
+    "accent": "#e6e2ff",
+    "accentForeground": "#40368d",
+    "border": "#e6e8f0",
+    "input": "#e6e8f0",
+    "ring": "#9287ed",
+    "destructive": "#c9475b",
+    "sidebar": "#ffffff",
+    "sidebarForeground": "#20243a",
+    "sidebarAccent": "#f0efff",
+    "sidebarPrimary": "#6757d9",
+    "chart": ["#6757d9", "#39a98a", "#e3a34b", "#5b8bd9", "#d36b91"]
+  }
+}

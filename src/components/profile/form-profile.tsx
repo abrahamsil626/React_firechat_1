@@ -57,12 +57,12 @@ const FormProfile = ({ user }: Props) => {
           name="displayName"
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="profile-display-name">Display name</FieldLabel>
+                  <FieldLabel htmlFor="profile-display-name">Nombre visible</FieldLabel>
               <Input
                 {...field}
                 id="profile-display-name"
                 autoComplete="name"
-                placeholder="Your name"
+                placeholder="Tu nombre"
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -75,7 +75,7 @@ const FormProfile = ({ user }: Props) => {
           name="photoURL"
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="profile-photo-url">Photo URL</FieldLabel>
+                  <FieldLabel htmlFor="profile-photo-url">URL de foto</FieldLabel>
               <Input
                 {...field}
                 id="profile-photo-url"
@@ -90,7 +90,7 @@ const FormProfile = ({ user }: Props) => {
         />
 
         <Button type="submit" disabled={loading}>
-          {loading ? "Updating..." : "Update Profile"}
+          {loading ? "Guardando…" : "Guardar cambios"}
         </Button>
       </FieldGroup>
     </form>

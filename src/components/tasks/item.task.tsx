@@ -2,6 +2,7 @@ import { useTaskActions } from "@/hooks/use-task-actions";
 import { cn } from "@/lib/utils";
 import type { Task } from "@/schemas/task.schema";
 import { useTransition } from "react";
+import { Check, Circle, Trash2 } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 import { Button } from "../ui/button";
 import {
@@ -44,33 +45,33 @@ const ItemTask = ({ task }: Props) => {
 
   return (
     <Card>
-      <CardHeader>
+      <CardHeader className="gap-3 sm:grid-cols-[1fr_auto] sm:items-center">
         <CardTitle
           className={cn(
-            "text-lg font-semibold",
-            task.completed ? "line-through text-gray-500" : "text-gray-900"
+            "text-base font-semibold",
+            task.completed && "line-through text-muted-foreground"
           )}
         >
           {task.title}
         </CardTitle>
-        <CardAction className="space-x-2">
+        <CardAction className="flex gap-2 sm:static sm:col-auto sm:row-auto sm:justify-self-end">
           <Button
             variant="outline"
             onClick={handleToggleCompleted}
             disabled={isPending}
           >
-            Update
+            {task.completed ? <><Circle aria-hidden="true" /> Reabrir</> : <><Check aria-hidden="true" /> Completar</>}
           </Button>
           <Button
             variant="destructive"
             onClick={handleDelete}
             disabled={isPending}
           >
-            Delete
+            <Trash2 aria-hidden="true" /> Eliminar
           </Button>
         </CardAction>
       </CardHeader>
-      {task.description && <CardContent>{task.description}</CardContent>}
+      {task.description && <CardContent className="-mt-3 text-sm text-muted-foreground">{task.description}</CardContent>}
     </Card>
   );
 };

@@ -28,8 +28,8 @@ const FormChat = ({ sendMessage }: Props) => {
       } catch (error) {
         console.error(error);
         toast.add({
-          title: "Error",
-          description: "The message could not be sent",
+          title: "No se pudo enviar el mensaje",
+          description: "Inténtalo de nuevo en un momento.",
           type: "error",
         });
       }

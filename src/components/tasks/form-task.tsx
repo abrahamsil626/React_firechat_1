@@ -41,11 +41,11 @@ const FormTask = () => {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="task-title">Title</FieldLabel>
+                  <FieldLabel htmlFor="task-title">Título</FieldLabel>
               <Input
                 {...field}
                 id="task-title"
-                placeholder="Task title"
+                placeholder="Ej. Preparar la presentación"
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -58,11 +58,11 @@ const FormTask = () => {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="task-description">Description</FieldLabel>
+                  <FieldLabel htmlFor="task-description">Descripción</FieldLabel>
               <Input
                 {...field}
                 id="task-description"
-                placeholder="Task description"
+                placeholder="Añade un detalle (opcional)"
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -71,7 +71,7 @@ const FormTask = () => {
         />
 
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Creating..." : "Create Task"}
+          {isPending ? "Creando…" : "Agregar tarea"}
         </Button>
       </FieldGroup>
     </form>

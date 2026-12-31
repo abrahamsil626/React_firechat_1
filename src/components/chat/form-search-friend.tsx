@@ -35,7 +35,7 @@ const FormSearchFriend = ({ handleClickRoomId }: Props) => {
         return;
       }
 
-      toast.add({ title: "Success", description: res.message });
+      toast.add({ title: "Chat listo", description: res.message });
       handleClickRoomId(res.roomId);
     });
   }

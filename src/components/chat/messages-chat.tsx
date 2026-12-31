@@ -3,6 +3,7 @@ import FormChat from "@/components/chat/form-chat";
 import MessageChat from "./message-chat";
 import { Button } from "@/components/ui/button";
 import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ArrowLeft, MessageCircle } from "lucide-react";
 
 interface Props {
   roomId: string;
@@ -15,8 +16,8 @@ const MessagesChat = ({ roomId, onBack }: Props) => {
   return (
     <div className="flex min-h-[32rem] min-w-0 flex-1 flex-col">
       <CardHeader className="flex grid-cols-[auto_1fr] items-center gap-3 border-b">
-        <Button type="button" variant="ghost" size="icon" className="md:hidden" onClick={onBack} aria-label="Volver a conversaciones">←</Button>
-        <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 font-medium text-primary" aria-hidden="true">✉</div>
+        <Button type="button" variant="ghost" size="icon" className="md:hidden" onClick={onBack} aria-label="Volver a conversaciones"><ArrowLeft aria-hidden="true" /></Button>
+        <div className="flex size-10 items-center justify-center rounded-full bg-primary/10 font-medium text-primary" aria-hidden="true"><MessageCircle className="size-5" /></div>
         <div className="min-w-0"><CardTitle className="truncate">Conversación</CardTitle><p className="text-xs text-muted-foreground">Chat privado</p></div>
       </CardHeader>
       <CardContent className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-muted/20 py-5">
@@ -26,4 +27,5 @@ const MessagesChat = ({ roomId, onBack }: Props) => {
     </div>
   );
 };
+
 export default MessagesChat;

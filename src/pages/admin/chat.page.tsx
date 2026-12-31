@@ -3,6 +3,7 @@ import { Suspense, useState } from "react"
 import FormSearchFriend from "@/components/chat/form-search-friend";
 import ListRoomChat from "@/components/chat/list-room-chat";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { MessageCircle } from "lucide-react";
 
 
 const ChatPage = () => {
@@ -40,7 +41,7 @@ const ChatPage = () => {
             </Suspense>
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-              <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-muted text-xl">✉</div>
+              <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-secondary text-secondary-foreground"><MessageCircle aria-hidden="true" className="size-6" /></div>
               <h2 className="font-medium">Selecciona una conversación</h2>
               <p className="mt-1 max-w-xs text-sm text-muted-foreground">Tus mensajes aparecerán aquí. Puedes empezar un chat buscando a un amigo.</p>
             </div>
